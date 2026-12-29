@@ -1,0 +1,19 @@
+{
+  "name": "mee9-tracking",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mee9 — Zero-friction, single-input parcel tracking web app for Thai couriers",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @mee9/api dev",
+    "dev:web": "pnpm --filter @mee9/web dev",
+    "build": "pnpm --filter @mee9/shared build && pnpm --filter @mee9/api build && pnpm --filter @mee9/web build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @mee9/api db:generate",
+    "db:migrate": "pnpm --filter @mee9/api db:migrate"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
