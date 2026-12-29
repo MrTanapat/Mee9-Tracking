@@ -3,6 +3,7 @@ import { cors } from "hono/cors";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { env } from "./config/env";
 import { AppError } from "./common/errors";
+import { adminRoute } from "./modules/admin/admin.route";
 
 export const app = new Hono();
 
@@ -10,8 +11,8 @@ app.use(
   "*",
   cors({
     origin: env.FRONTEND_URL,
-    allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type"],
+    allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
+    allowHeaders: ["Content-Type", "x-admin-key"],
   }),
 );
 
@@ -45,3 +46,5 @@ app.get("/health", (c) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.route("/api/v1/admin", adminRoute);

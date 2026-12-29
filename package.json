@@ -11,7 +11,8 @@
     "build": "pnpm --filter @mee9/shared build && pnpm --filter @mee9/api build && pnpm --filter @mee9/web build",
     "typecheck": "pnpm -r typecheck",
     "db:generate": "pnpm --filter @mee9/api db:generate",
-    "db:migrate": "pnpm --filter @mee9/api db:migrate"
+    "db:migrate": "pnpm --filter @mee9/api db:migrate",
+    "db:seed": "pnpm --filter @mee9/api db:seed"
   },
   "devDependencies": {
     "typescript": "^5.7.3"

@@ -17,6 +17,12 @@ enum ParcelStatus {
   UNKNOWN
 }
 
+enum AdminRole {
+  ADMIN
+  SUPPORT
+  VIEWER
+}
+
 model Parcel {
   id             String          @id @default(cuid())
   trackingNumber String          @unique
@@ -30,6 +36,9 @@ model Parcel {
   updatedAt      DateTime        @updatedAt
 
   @@index([trackingNumber])
+  @@index([carrierCode])
+  @@index([currentStatus])
+  @@index([lastSyncedAt(sort: Desc)])
 }
 
 model TrackingEvent {
@@ -42,4 +51,30 @@ model TrackingEvent {
   occurredAt  DateTime
 
   @@index([parcelId, occurredAt(sort: Desc)])
+}
+
+model LookupLog {
+  id             String   @id @default(cuid())
+  trackingNumber String
+  carrierCode    String
+  fromCache      Boolean  @default(false)
+  autoDetected   Boolean  @default(true)
+  responseTimeMs Int      @default(0)
+  statusCode     Int      @default(200)
+  isError        Boolean  @default(false)
+  providerName   String?
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([carrierCode, createdAt(sort: Desc)])
+  @@index([fromCache, createdAt(sort: Desc)])
+}
+
+model ProviderQuota {
+  id           String   @id @default(cuid())
+  providerName String   @unique
+  monthlyLimit Int      @default(1000)
+  monthlyUsed  Int      @default(0)
+  periodStart  DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }

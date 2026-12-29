@@ -12,6 +12,9 @@ const EnvSchema = z.object({
     .transform((v) => v !== "false"),
   THAILAND_POST_API_TOKEN: z.string().optional(),
   AGGREGATOR_API_KEY: z.string().optional(),
+  ADMIN_API_KEY: z.string().min(8).default("dev-admin-key-change-me"),
+  SUPPORT_API_KEY: z.string().min(8).default("dev-support-key-change-me"),
+  VIEWER_API_KEY: z.string().min(8).default("dev-viewer-key-change-me"),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

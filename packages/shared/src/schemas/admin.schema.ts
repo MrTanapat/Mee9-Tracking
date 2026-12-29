@@ -1,0 +1,103 @@
+import { z } from "zod";
+import { CarrierCodeSchema, ParcelStatusSchema } from "../enums";
+
+export const AdminRoleSchema = z.enum(["ADMIN", "SUPPORT", "VIEWER"]);
+export type AdminRole = z.infer<typeof AdminRoleSchema>;
+
+export const AdminMeResponseSchema = z.object({
+  role: AdminRoleSchema,
+  permissions: z.object({
+    canReadDashboard: z.boolean(),
+    canForceRefresh: z.boolean(),
+    canDeleteCache: z.boolean(),
+    canManageProviders: z.boolean(),
+  }),
+});
+export type AdminMeResponse = z.infer<typeof AdminMeResponseSchema>;
+
+export const KpiMetricSchema = z.object({
+  value: z.number(),
+  previousValue: z.number(),
+  deltaPercent: z.number().nullable(),
+});
+export type KpiMetric = z.infer<typeof KpiMetricSchema>;
+
+export const CarrierQuotaItemSchema = z.object({
+  providerName: z.string(),
+  monthlyLimit: z.number().int().nonnegative(),
+  monthlyUsed: z.number().int().nonnegative(),
+  remaining: z.number().int().nonnegative(),
+  usagePercent: z.number(),
+  isLowQuota: z.boolean(),
+});
+export type CarrierQuotaItem = z.infer<typeof CarrierQuotaItemSchema>;
+
+export const AdminOverviewResponseSchema = z.object({
+  generatedAt: z.string().datetime(),
+  periodDays: z.number().int().positive(),
+  kpis: z.object({
+    dailyLookups: KpiMetricSchema,
+    cacheHitRate: KpiMetricSchema,
+    autoDetectSuccessRate: KpiMetricSchema,
+    remainingApiQuota: KpiMetricSchema,
+  }),
+  cacheSummary: z.object({
+    totalLookups: z.number().int().nonnegative(),
+    cacheHits: z.number().int().nonnegative(),
+    liveApiCalls: z.number().int().nonnegative(),
+    cacheHitRatioPercent: z.number(),
+  }),
+  quotas: z.array(CarrierQuotaItemSchema),
+  carrierBreakdown: z.array(
+    z.object({
+      carrierCode: CarrierCodeSchema,
+      count: z.number().int().nonnegative(),
+    }),
+  ),
+});
+export type AdminOverviewResponse = z.infer<typeof AdminOverviewResponseSchema>;
+
+export const AdminParcelSortFieldSchema = z.enum([
+  "lastSyncedAt",
+  "createdAt",
+  "trackingNumber",
+  "currentStatus",
+]);
+export type AdminParcelSortField = z.infer<typeof AdminParcelSortFieldSchema>;
+
+export const SortOrderSchema = z.enum(["asc", "desc"]);
+export type SortOrder = z.infer<typeof SortOrderSchema>;
+
+export const AdminParcelListQuerySchema = z.object({
+  search: z.string().trim().max(40).optional(),
+  carrier: CarrierCodeSchema.optional(),
+  status: ParcelStatusSchema.optional(),
+  sort: AdminParcelSortFieldSchema.optional().default("lastSyncedAt"),
+  order: SortOrderSchema.optional().default("desc"),
+  page: z.coerce.number().int().min(1).optional().default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).optional().default(10),
+});
+export type AdminParcelListQuery = z.infer<typeof AdminParcelListQuerySchema>;
+
+export const AdminParcelRowSchema = z.object({
+  id: z.string(),
+  trackingNumber: z.string(),
+  carrierCode: CarrierCodeSchema,
+  currentStatus: ParcelStatusSchema,
+  isDelivered: z.boolean(),
+  lastSyncedAt: z.string().datetime(),
+  createdAt: z.string().datetime(),
+  eventCount: z.number().int().nonnegative(),
+});
+export type AdminParcelRow = z.infer<typeof AdminParcelRowSchema>;
+
+export const AdminParcelListResponseSchema = z.object({
+  items: z.array(AdminParcelRowSchema),
+  pagination: z.object({
+    page: z.number().int().positive(),
+    pageSize: z.number().int().positive(),
+    totalItems: z.number().int().nonnegative(),
+    totalPages: z.number().int().nonnegative(),
+  }),
+});
+export type AdminParcelListResponse = z.infer<typeof AdminParcelListResponseSchema>;
