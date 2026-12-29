@@ -10,12 +10,14 @@
   },
   "dependencies": {
     "@mee9/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.62.11",
     "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",
     "next": "^15.1.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {

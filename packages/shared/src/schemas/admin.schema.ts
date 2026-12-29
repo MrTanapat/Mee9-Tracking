@@ -4,13 +4,62 @@ import { CarrierCodeSchema, ParcelStatusSchema } from "../enums";
 export const AdminRoleSchema = z.enum(["ADMIN", "SUPPORT", "VIEWER"]);
 export type AdminRole = z.infer<typeof AdminRoleSchema>;
 
+export const AdminProfileDtoSchema = z.object({
+  id: z.string(),
+  email: z.string().email(),
+  name: z.string(),
+  avatarUrl: z.string().nullable(),
+  role: AdminRoleSchema,
+  isActive: z.boolean(),
+  lastLoginAt: z.string().datetime().nullable(),
+  createdAt: z.string().datetime(),
+});
+export type AdminProfileDto = z.infer<typeof AdminProfileDtoSchema>;
+
+export const UpdateMyProfileRequestSchema = z.object({
+  name: z.string().trim().min(1, "กรุณาระบุชื่อ").max(80),
+  avatarUrl: z
+    .string()
+    .trim()
+    .url("URL รูปโปรไฟล์ไม่ถูกต้อง")
+    .nullable()
+    .optional(),
+});
+export type UpdateMyProfileRequest = z.infer<typeof UpdateMyProfileRequestSchema>;
+
+export const CreateAdminUserRequestSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .email("รูปแบบอีเมลไม่ถูกต้อง")
+    .transform((v) => v.toLowerCase()),
+  name: z.string().trim().min(1, "กรุณาระบุชื่อ").max(80),
+  role: AdminRoleSchema.default("VIEWER"),
+});
+export type CreateAdminUserRequest = z.infer<typeof CreateAdminUserRequestSchema>;
+
+export const UpdateAdminUserRequestSchema = z.object({
+  name: z.string().trim().min(1).max(80).optional(),
+  role: AdminRoleSchema.optional(),
+  isActive: z.boolean().optional(),
+});
+export type UpdateAdminUserRequest = z.infer<typeof UpdateAdminUserRequestSchema>;
+
+export const AdminUserListResponseSchema = z.object({
+  items: z.array(AdminProfileDtoSchema),
+  total: z.number().int().nonnegative(),
+});
+export type AdminUserListResponse = z.infer<typeof AdminUserListResponseSchema>;
+
 export const AdminMeResponseSchema = z.object({
   role: AdminRoleSchema,
+  authSource: z.enum(["supabase_sso", "dev_api_key"]),
+  profile: AdminProfileDtoSchema.nullable(),
   permissions: z.object({
     canReadDashboard: z.boolean(),
     canForceRefresh: z.boolean(),
     canDeleteCache: z.boolean(),
-    canManageProviders: z.boolean(),
+    canManageUsers: z.boolean(),
   }),
 });
 export type AdminMeResponse = z.infer<typeof AdminMeResponseSchema>;

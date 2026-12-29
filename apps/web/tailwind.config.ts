@@ -7,7 +7,18 @@ const config: Config = {
     "./src/components/**/*.{ts,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-prompt)", "system-ui", "sans-serif"],
+      },
+      colors: {
+        brand: {
+          DEFAULT: "#3ecf8e",
+          dark: "#10b981",
+          soft: "#ecfdf5",
+        },
+      },
+    },
   },
   plugins: [],
 };

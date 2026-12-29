@@ -17,6 +17,7 @@
     "@hono/zod-validator": "^0.4.2",
     "@mee9/shared": "workspace:*",
     "@prisma/client": "^6.2.1",
+    "@supabase/supabase-js": "^2.121.0",
     "dotenv": "^16.4.7",
     "hono": "^4.6.16",
     "zod": "^3.24.1"

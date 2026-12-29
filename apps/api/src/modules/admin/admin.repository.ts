@@ -1,5 +1,9 @@
 import type { Prisma } from "@prisma/client";
-import type { AdminParcelListQuery } from "@mee9/shared";
+import type {
+  AdminParcelListQuery,
+  CreateAdminUserRequest,
+  UpdateAdminUserRequest,
+} from "@mee9/shared";
 import { prisma } from "../../common/prisma";
 
 export class AdminRepository {
@@ -80,5 +84,54 @@ export class AdminRepository {
     return prisma.parcel.delete({
       where: { id },
     });
+  }
+
+  // ---- Admin Users & Profile ----
+
+  async listAdminUsers() {
+    return prisma.adminUser.findMany({
+      orderBy: [{ role: "asc" }, { createdAt: "asc" }],
+    });
+  }
+
+  async findAdminUserById(id: string) {
+    return prisma.adminUser.findUnique({ where: { id } });
+  }
+
+  async findAdminUserByEmail(email: string) {
+    return prisma.adminUser.findUnique({
+      where: { email: email.toLowerCase() },
+    });
+  }
+
+  async countActiveAdmins() {
+    return prisma.adminUser.count({
+      where: { role: "ADMIN", isActive: true },
+    });
+  }
+
+  async createAdminUser(input: CreateAdminUserRequest) {
+    return prisma.adminUser.create({
+      data: {
+        email: input.email.toLowerCase(),
+        name: input.name,
+        role: input.role,
+        isActive: true,
+      },
+    });
+  }
+
+  async updateAdminUser(
+    id: string,
+    data: UpdateAdminUserRequest & { avatarUrl?: string | null },
+  ) {
+    return prisma.adminUser.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async deleteAdminUser(id: string) {
+    return prisma.adminUser.delete({ where: { id } });
   }
 }

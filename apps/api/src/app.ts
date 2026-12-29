@@ -11,8 +11,8 @@ app.use(
   "*",
   cors({
     origin: env.FRONTEND_URL,
-    allowMethods: ["GET", "POST", "DELETE", "OPTIONS"],
-    allowHeaders: ["Content-Type", "x-admin-key"],
+    allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowHeaders: ["Content-Type", "Authorization", "x-admin-key"],
   }),
 );
 

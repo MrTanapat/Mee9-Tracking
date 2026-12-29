@@ -23,6 +23,20 @@ enum AdminRole {
   VIEWER
 }
 
+model AdminUser {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  name        String
+  avatarUrl   String?
+  role        AdminRole @default(VIEWER)
+  isActive    Boolean   @default(true)
+  lastLoginAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([role, isActive])
+}
+
 model Parcel {
   id             String          @id @default(cuid())
   trackingNumber String          @unique

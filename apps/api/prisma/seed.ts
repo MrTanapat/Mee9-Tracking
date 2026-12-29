@@ -184,6 +184,27 @@ async function main() {
     });
   }
 
+  console.log("Seeding admin users...");
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL ?? "tan.tanapat2002@gmail.com").toLowerCase();
+  const seedUsers = [
+    { email: adminEmail, name: "Tan (Owner)", role: "ADMIN" as const, isActive: true },
+    { email: "support@mee9.local", name: "Support Team", role: "SUPPORT" as const, isActive: true },
+    { email: "viewer@mee9.local", name: "Viewer Account", role: "VIEWER" as const, isActive: true },
+  ];
+
+  for (const user of seedUsers) {
+    await prisma.adminUser.upsert({
+      where: { email: user.email },
+      update: {},
+      create: {
+        email: user.email,
+        name: user.name,
+        role: user.role,
+        isActive: user.isActive,
+      },
+    });
+  }
+
   console.log("Seed completed successfully.");
 }
 

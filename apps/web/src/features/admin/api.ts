@@ -3,29 +3,54 @@ import type {
   AdminOverviewResponse,
   AdminParcelListQuery,
   AdminParcelListResponse,
+  AdminProfileDto,
+  AdminUserListResponse,
+  CreateAdminUserRequest,
+  UpdateAdminUserRequest,
+  UpdateMyProfileRequest,
 } from "@mee9/shared";
 import { apiRequest } from "@/lib/api-client";
 
-function adminHeaders(adminKey: string): HeadersInit {
-  return { "x-admin-key": adminKey };
+export type AdminCredential =
+  | { type: "bearer"; token: string }
+  | { type: "apiKey"; key: string };
+
+function authHeaders(credential: AdminCredential): HeadersInit {
+  if (credential.type === "bearer") {
+    return { Authorization: `Bearer ${credential.token}` };
+  }
+  return { "x-admin-key": credential.key };
 }
 
-export async function fetchAdminMe(adminKey: string): Promise<AdminMeResponse> {
+export async function fetchAdminMe(
+  credential: AdminCredential,
+): Promise<AdminMeResponse> {
   return apiRequest<AdminMeResponse>("/api/v1/admin/me", {
-    headers: adminHeaders(adminKey),
+    headers: authHeaders(credential),
+  });
+}
+
+export async function updateMyProfile(
+  credential: AdminCredential,
+  input: UpdateMyProfileRequest,
+): Promise<AdminProfileDto> {
+  return apiRequest<AdminProfileDto>("/api/v1/admin/profile", {
+    method: "PATCH",
+    headers: authHeaders(credential),
+    body: JSON.stringify(input),
   });
 }
 
 export async function fetchAdminOverview(
-  adminKey: string,
+  credential: AdminCredential,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>("/api/v1/admin/overview", {
-    headers: adminHeaders(adminKey),
+    headers: authHeaders(credential),
   });
 }
 
 export async function fetchAdminParcels(
-  adminKey: string,
+  credential: AdminCredential,
   query: Partial<AdminParcelListQuery>,
 ): Promise<AdminParcelListResponse> {
   const params = new URLSearchParams();
@@ -41,20 +66,69 @@ export async function fetchAdminParcels(
   return apiRequest<AdminParcelListResponse>(
     `/api/v1/admin/parcels${qs ? `?${qs}` : ""}`,
     {
-      headers: adminHeaders(adminKey),
+      headers: authHeaders(credential),
     },
   );
 }
 
 export async function deleteAdminParcel(
-  adminKey: string,
+  credential: AdminCredential,
   id: string,
 ): Promise<{ deleted: boolean; id: string }> {
   return apiRequest<{ deleted: boolean; id: string }>(
     `/api/v1/admin/parcels/${encodeURIComponent(id)}`,
     {
       method: "DELETE",
-      headers: adminHeaders(adminKey),
+      headers: authHeaders(credential),
+    },
+  );
+}
+
+// ---- User Management ----
+
+export async function fetchAdminUsers(
+  credential: AdminCredential,
+): Promise<AdminUserListResponse> {
+  return apiRequest<AdminUserListResponse>("/api/v1/admin/users", {
+    headers: authHeaders(credential),
+  });
+}
+
+export async function createAdminUser(
+  credential: AdminCredential,
+  input: CreateAdminUserRequest,
+): Promise<AdminProfileDto> {
+  return apiRequest<AdminProfileDto>("/api/v1/admin/users", {
+    method: "POST",
+    headers: authHeaders(credential),
+    body: JSON.stringify(input),
+  });
+}
+
+export async function updateAdminUser(
+  credential: AdminCredential,
+  id: string,
+  input: UpdateAdminUserRequest,
+): Promise<AdminProfileDto> {
+  return apiRequest<AdminProfileDto>(
+    `/api/v1/admin/users/${encodeURIComponent(id)}`,
+    {
+      method: "PATCH",
+      headers: authHeaders(credential),
+      body: JSON.stringify(input),
+    },
+  );
+}
+
+export async function deleteAdminUser(
+  credential: AdminCredential,
+  id: string,
+): Promise<{ deleted: boolean; id: string }> {
+  return apiRequest<{ deleted: boolean; id: string }>(
+    `/api/v1/admin/users/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+      headers: authHeaders(credential),
     },
   );
 }

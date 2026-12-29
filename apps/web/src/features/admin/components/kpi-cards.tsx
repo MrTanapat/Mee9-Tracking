@@ -12,16 +12,21 @@ interface KpiCardsProps {
   onRetry: () => void;
 }
 
-function DeltaBadge({ delta }: { delta: number | null }) {
-  if (delta === null) {
-    return <span className="text-xs text-slate-400">No baseline</span>;
-  }
+function DeltaBadge({
+  delta,
+  previousValue,
+}: {
+  delta: number | null;
+  previousValue: number;
+}) {
+  if (delta === null) return null;
 
   const isPositive = delta >= 0;
   return (
     <span
+      title={`ก่อนหน้า: ${previousValue.toLocaleString()}`}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
         isPositive
           ? "bg-emerald-50 text-emerald-700"
           : "bg-rose-50 text-rose-700",
@@ -51,15 +56,11 @@ export function KpiCards({
 }: KpiCardsProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-lg border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-28 animate-pulse rounded-xl border border-slate-200 bg-white p-5"
-          >
-            <div className="h-3.5 w-28 rounded bg-slate-200" />
-            <div className="mt-4 h-7 w-20 rounded bg-slate-200" />
-            <div className="mt-3 h-4 w-16 rounded bg-slate-100" />
+          <div key={index} className="p-4 sm:p-5">
+            <div className="h-3 w-20 animate-pulse rounded bg-slate-100" />
+            <div className="mt-3 h-7 w-16 animate-pulse rounded bg-slate-200" />
           </div>
         ))}
       </div>
@@ -68,74 +69,66 @@ export function KpiCards({
 
   if (isError || !data) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-5 text-red-900">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <AlertTriangle className="h-5 w-5 text-red-600" />
-            <div>
-              <p className="text-sm font-semibold">Failed to load KPI metrics</p>
-              <p className="text-xs text-red-700">
-                {errorMessage ?? "Unable to reach admin overview endpoint."}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-medium text-red-800 hover:bg-red-100"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Retry
-          </button>
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50/70 px-4 py-3 text-rose-900">
+        <div className="flex items-center gap-2 text-xs font-medium">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+          <span title={errorMessage}>โหลด KPI ไม่สำเร็จ</span>
         </div>
+        <button
+          type="button"
+          onClick={onRetry}
+          aria-label="ลองใหม่"
+          className="rounded-md border border-rose-300 bg-white p-1.5 text-rose-700 hover:bg-rose-50"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+        </button>
       </div>
     );
   }
 
-  const cards = [
+  const metrics = [
     {
-      label: "Daily Lookups",
+      label: "ค้นหา (24h)",
       value: formatMetric(data.kpis.dailyLookups),
       delta: data.kpis.dailyLookups.deltaPercent,
-      hint: `vs ${data.kpis.dailyLookups.previousValue.toLocaleString()} prev 24h`,
+      previous: data.kpis.dailyLookups.previousValue,
     },
     {
-      label: "Cache Hit Rate",
+      label: "Cache Hit",
       value: formatMetric(data.kpis.cacheHitRate, "%"),
       delta: data.kpis.cacheHitRate.deltaPercent,
-      hint: `vs ${data.kpis.cacheHitRate.previousValue}% prev 24h`,
+      previous: data.kpis.cacheHitRate.previousValue,
     },
     {
-      label: "Auto-Detect Success",
+      label: "Auto-Detect",
       value: formatMetric(data.kpis.autoDetectSuccessRate, "%"),
       delta: data.kpis.autoDetectSuccessRate.deltaPercent,
-      hint: `vs ${data.kpis.autoDetectSuccessRate.previousValue}% prev 24h`,
+      previous: data.kpis.autoDetectSuccessRate.previousValue,
     },
     {
-      label: "Remaining API Quota",
+      label: "Quota คงเหลือ",
       value: formatMetric(data.kpis.remainingApiQuota),
       delta: data.kpis.remainingApiQuota.deltaPercent,
-      hint: "Across active providers",
+      previous: data.kpis.remainingApiQuota.previousValue,
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {cards.map((card) => (
-        <div
-          key={card.label}
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-        >
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            {card.label}
-          </p>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{card.value}</p>
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <DeltaBadge delta={card.delta} />
-            <span className="truncate text-xs text-slate-400">{card.hint}</span>
+    <section
+      aria-label="KPI"
+      className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-lg border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0"
+    >
+      {metrics.map((item) => (
+        <div key={item.label} className="p-4 sm:p-5">
+          <p className="text-xs text-slate-500">{item.label}</p>
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+            <p className="text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+              {item.value}
+            </p>
+            <DeltaBadge delta={item.delta} previousValue={item.previous} />
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }
