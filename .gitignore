@@ -28,7 +28,9 @@ Thumbs.db
 # Prisma
 apps/api/prisma/*.db
 
-# Local-only checklists / private notes
+# Local-only AI / agent files & checklists (never commit)
+.agents/
+mee9-project-specification.md
 DASHBOARD_CHECKLIST.md
 mee9-production-dashboard-checklist.md
 

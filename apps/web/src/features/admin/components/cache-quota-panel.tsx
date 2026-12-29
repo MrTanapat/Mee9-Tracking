@@ -17,9 +17,9 @@ export function CacheQuotaPanel({
 }: CacheQuotaPanelProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="h-36 animate-pulse rounded-lg border border-[#e4e4e7] bg-white p-5" />
-        <div className="h-36 animate-pulse rounded-lg border border-[#e4e4e7] bg-white p-5" />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+        <div className="h-36 animate-pulse rounded-xl border border-[#e4e4e7] bg-white p-5 lg:col-span-3" />
+        <div className="h-36 animate-pulse rounded-xl border border-[#e4e4e7] bg-white p-5 lg:col-span-2" />
       </div>
     );
   }
@@ -33,12 +33,12 @@ export function CacheQuotaPanel({
   const liveWidth = Math.max(100 - cacheWidth, 0);
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      {/* Cache Ratio */}
-      <div className="rounded-lg border border-[#e4e4e7] bg-white p-5">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
+      {/* Cache Ratio (dominant wide panel) */}
+      <div className="rounded-xl border border-[#e4e4e7] bg-white p-5 lg:col-span-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-slate-500" />
+            <Database className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
             <h2 className="text-sm font-medium text-slate-900">
               Cache Ratio
             </h2>
@@ -89,10 +89,10 @@ export function CacheQuotaPanel({
         )}
       </div>
 
-      {/* API Quotas */}
-      <div className="rounded-lg border border-[#e4e4e7] bg-white p-5">
+      {/* API Quotas (compact companion panel) */}
+      <div className="rounded-xl border border-[#e4e4e7] bg-white p-5 lg:col-span-2">
         <div className="flex items-center gap-2">
-          <Gauge className="h-4 w-4 text-slate-500" />
+          <Gauge className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
           <h2 className="text-sm font-medium text-slate-900">API Quota</h2>
         </div>
 

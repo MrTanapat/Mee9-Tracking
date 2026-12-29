@@ -25,20 +25,25 @@ function DeltaBadge({
   return (
     <span
       title={`ก่อนหน้า: ${previousValue.toLocaleString()}`}
-      className={cn(
-        "inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11px] font-medium tabular-nums",
-        isPositive
-          ? "bg-emerald-50 text-emerald-700"
-          : "bg-rose-50 text-rose-700",
-      )}
+      className="inline-flex items-center gap-1 text-[11px] tabular-nums"
     >
-      {isPositive ? (
-        <TrendingUp className="h-3 w-3" />
-      ) : (
-        <TrendingDown className="h-3 w-3" />
-      )}
-      {isPositive ? "+" : ""}
-      {delta}%
+      <span
+        className={cn(
+          "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-medium",
+          isPositive
+            ? "bg-emerald-50 text-emerald-700"
+            : "bg-rose-50 text-rose-700",
+        )}
+      >
+        {isPositive ? (
+          <TrendingUp className="h-3 w-3" strokeWidth={1.5} />
+        ) : (
+          <TrendingDown className="h-3 w-3" strokeWidth={1.5} />
+        )}
+        {isPositive ? "+" : ""}
+        {delta}%
+      </span>
+      <span className="text-slate-400">vs 24h</span>
     </span>
   );
 }
@@ -56,7 +61,7 @@ export function KpiCards({
 }: KpiCardsProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-lg border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0">
+      <div className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-xl border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0">
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="p-4 sm:p-5">
             <div className="h-3 w-20 animate-pulse rounded bg-slate-100" />
@@ -116,7 +121,7 @@ export function KpiCards({
   return (
     <section
       aria-label="KPI"
-      className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-lg border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0"
+      className="grid grid-cols-2 divide-x divide-y divide-[#e4e4e7] overflow-hidden rounded-xl border border-[#e4e4e7] bg-white lg:grid-cols-4 lg:divide-y-0"
     >
       {metrics.map((item) => (
         <div key={item.label} className="p-4 sm:p-5">

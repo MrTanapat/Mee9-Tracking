@@ -153,7 +153,7 @@ export function ParcelsTable({ credential, role }: ParcelsTableProps) {
 
   return (
     <>
-      <section className="rounded-lg border border-[#e4e4e7] bg-white">
+      <section className="rounded-xl border border-[#e4e4e7] bg-white">
         {/* Toolbar */}
         <div className="flex flex-col gap-3 border-b border-[#e4e4e7] p-4 lg:flex-row lg:items-center lg:justify-between">
           <form onSubmit={handleSearchSubmit} className="relative max-w-sm flex-1">
@@ -163,7 +163,7 @@ export function ParcelsTable({ credential, role }: ParcelsTableProps) {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="ค้นหาเลขพัสดุ..."
-              className="w-full rounded-md border border-[#e4e4e7] bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
+              className="w-full rounded-lg border border-[#e4e4e7] bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
             />
           </form>
 
@@ -174,7 +174,7 @@ export function ParcelsTable({ credential, role }: ParcelsTableProps) {
                 updateUrl({ carrier: e.target.value || null, page: "1" })
               }
               aria-label="กรองตามขนส่ง"
-              className="rounded-md border border-[#e4e4e7] bg-white px-3 py-2 text-xs font-medium text-slate-700 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
+              className="rounded-lg border border-[#e4e4e7] bg-white px-3 py-2 text-xs font-medium text-slate-700 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
             >
               <option value="">ทุกขนส่ง</option>
               {CARRIERS.map((code) => (
@@ -190,7 +190,7 @@ export function ParcelsTable({ credential, role }: ParcelsTableProps) {
                 updateUrl({ status: e.target.value || null, page: "1" })
               }
               aria-label="กรองตามสถานะ"
-              className="rounded-md border border-[#e4e4e7] bg-white px-3 py-2 text-xs font-medium text-slate-700 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
+              className="rounded-lg border border-[#e4e4e7] bg-white px-3 py-2 text-xs font-medium text-slate-700 focus-visible:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/20"
             >
               <option value="">ทุกสถานะ</option>
               {STATUSES.map((st) => (

@@ -31,5 +31,3 @@ Zero-friction, single-input parcel tracking web application tailored for Thai co
    ```bash
    pnpm dev
    ```
-
-See [mee9-project-specification.md](./mee9-project-specification.md) for the full architecture and implementation guide.

@@ -328,7 +328,7 @@ function AdminDashboardContent() {
         />
       )}
 
-      <h1 className="text-xl font-semibold tracking-tight text-slate-900">
+      <h1 className="text-xl font-medium tracking-tight text-slate-900">
         {heading}
       </h1>
 

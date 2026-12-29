@@ -126,13 +126,13 @@ export function AdminShell({
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#e4e4e7] px-3">
         <Link
           href="/admin"
-          className="flex items-center gap-2.5 overflow-hidden rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+          className="flex items-center gap-2.5 overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-emerald-700">
-            <Box className="h-4 w-4" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+            <Box className="h-4 w-4" strokeWidth={1.5} />
           </div>
           {expanded && (
-            <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-slate-900">
+            <span className="whitespace-nowrap text-sm font-medium tracking-tight text-slate-900">
               Mee9
             </span>
           )}
@@ -163,7 +163,7 @@ export function AdminShell({
                 title={!expanded ? item.label : undefined}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
+                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
                   isActive
                     ? "bg-emerald-50 text-emerald-800"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
@@ -171,9 +171,10 @@ export function AdminShell({
                 )}
               >
                 <Icon
+                  strokeWidth={1.5}
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    isActive ? "text-emerald-600" : "text-slate-500",
+                    isActive ? "text-emerald-700" : "text-slate-500",
                   )}
                 />
                 {expanded && (
@@ -198,7 +199,7 @@ export function AdminShell({
               setSidebarHovered(false);
             }}
             className={cn(
-              "flex w-full items-center justify-center rounded-md border bg-white p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
+              "flex w-full items-center justify-center rounded-lg border bg-white p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40",
               sidebarPinned
                 ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                 : "border-[#e4e4e7] text-slate-500 hover:bg-slate-50 hover:text-slate-900",
@@ -207,9 +208,9 @@ export function AdminShell({
             aria-label={sidebarPinned ? "ย่อแถบเมนู" : "ปักหมุดแถบเมนู"}
           >
             {sidebarPinned ? (
-              <PinOff className="h-3.5 w-3.5" />
+              <PinOff className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <Pin className="h-3.5 w-3.5" />
+              <Pin className="h-4 w-4" strokeWidth={1.5} />
             )}
           </button>
         </div>
@@ -233,9 +234,9 @@ export function AdminShell({
             if (!sidebarPinned) setSidebarPinned(true);
           }}
           className={cn(
-            "fixed left-0 top-0 z-40 h-screen overflow-hidden border-r border-[#e4e4e7] bg-white transition-[width,box-shadow] duration-200 ease-out motion-reduce:transition-none",
+            "fixed left-0 top-0 z-40 h-screen overflow-hidden border-r border-[#e4e4e7] bg-white transition-[width] duration-200 ease-out motion-reduce:transition-none",
             isDesktopExpanded ? "w-56" : "w-14",
-            sidebarHovered && !sidebarPinned && "shadow-lg",
+            sidebarHovered && !sidebarPinned && "shadow-md",
           )}
         >
           <SidebarContent expanded={isDesktopExpanded} />
@@ -316,7 +317,7 @@ export function AdminShell({
               >
                 <Bell className="h-4 w-4" />
                 {notifications.length > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-semibold text-white tabular-nums">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-medium text-white tabular-nums">
                     {notifications.length}
                   </span>
                 )}
@@ -383,7 +384,7 @@ export function AdminShell({
                 }}
                 aria-label="เมนูโปรไฟล์"
                 aria-expanded={profileOpen}
-                className="flex items-center gap-2 rounded-md border border-[#e4e4e7] bg-white py-1 pl-1 pr-2 text-xs font-medium text-slate-800 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
+                className="flex items-center gap-2 rounded-lg border border-[#e4e4e7] bg-white py-1 pl-1 pr-2 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40"
               >
                 {profile?.avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -393,14 +394,14 @@ export function AdminShell({
                     className="h-6 w-6 rounded-full border border-[#e4e4e7] object-cover"
                   />
                 ) : (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[10px] font-semibold text-emerald-700">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-[11px] font-medium text-emerald-700">
                     {profile?.name ? getInitials(profile.name) : role[0]}
                   </div>
                 )}
-                <span className="hidden max-w-[120px] truncate sm:inline">
+                <span className="hidden max-w-32 truncate sm:inline">
                   {profile?.name ?? role}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.5} />
               </button>
 
               {profileOpen && (
@@ -424,11 +425,11 @@ export function AdminShell({
                       )}
                       <span
                         className={cn(
-                          "mt-1.5 inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium",
+                          "mt-1.5 inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium",
                           ROLE_BADGE_STYLE[role],
                         )}
                       >
-                        <ShieldCheck className="h-3 w-3" />
+                        <ShieldCheck className="h-3 w-3" strokeWidth={1.5} />
                         {role}
                       </span>
                     </div>
