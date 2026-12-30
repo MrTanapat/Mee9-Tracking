@@ -30,6 +30,18 @@ export class AdminRepository {
     });
   }
 
+  async getMonthlyLiveUsageByProvider(monthStart: Date) {
+    return prisma.lookupLog.groupBy({
+      by: ["providerName"],
+      where: {
+        createdAt: { gte: monthStart },
+        fromCache: false,
+        providerName: { in: ["THAILAND_POST", "TRACK123"] },
+      },
+      _count: { _all: true },
+    });
+  }
+
   async getCarrierBreakdown() {
     return prisma.parcel.groupBy({
       by: ["carrierCode"],

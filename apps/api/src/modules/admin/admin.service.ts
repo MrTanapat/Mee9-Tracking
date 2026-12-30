@@ -74,29 +74,41 @@ export class AdminService {
     const now = new Date();
     const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const twoDaysAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000);
+    const monthStart = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0),
+    );
 
-    const [currentLogs, previousLogs, quotas, carrierGroups] =
+    const [currentLogs, previousLogs, quotas, liveUsageGroups, carrierGroups] =
       await Promise.all([
         this.repository.getLookupLogsBetween(oneDayAgo, now),
         this.repository.getLookupLogsBetween(twoDaysAgo, oneDayAgo),
         this.repository.getProviderQuotas(),
+        this.repository.getMonthlyLiveUsageByProvider(monthStart),
         this.repository.getCarrierBreakdown(),
       ]);
 
     const current = summarizeLogs(currentLogs);
     const previous = summarizeLogs(previousLogs);
 
+    const liveUsageMap = new Map<string, number>();
+    for (const group of liveUsageGroups) {
+      if (group.providerName) {
+        liveUsageMap.set(group.providerName, group._count._all);
+      }
+    }
+
     const quotaItems = quotas.map((q) => {
-      const remaining = Math.max(q.monthlyLimit - q.monthlyUsed, 0);
+      const actualUsed = liveUsageMap.get(q.providerName) ?? 0;
+      const remaining = Math.max(q.monthlyLimit - actualUsed, 0);
       const usagePercent =
         q.monthlyLimit === 0
           ? 0
-          : roundOneDecimal((q.monthlyUsed / q.monthlyLimit) * 100);
+          : roundOneDecimal((actualUsed / q.monthlyLimit) * 100);
 
       return {
         providerName: q.providerName,
         monthlyLimit: q.monthlyLimit,
-        monthlyUsed: q.monthlyUsed,
+        monthlyUsed: actualUsed,
         remaining,
         usagePercent,
         isLowQuota: usagePercent >= 80,

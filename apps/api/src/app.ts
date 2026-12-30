@@ -4,6 +4,7 @@ import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { env } from "./config/env";
 import { AppError } from "./common/errors";
 import { adminRoute } from "./modules/admin/admin.route";
+import { trackingRoute } from "./modules/tracking/tracking.route";
 
 export const app = new Hono();
 
@@ -48,3 +49,4 @@ app.get("/health", (c) => {
 });
 
 app.route("/api/v1/admin", adminRoute);
+app.route("/api/v1/tracking", trackingRoute);

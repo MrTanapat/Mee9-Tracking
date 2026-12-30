@@ -127,8 +127,8 @@ async function main() {
   periodStart.setUTCHours(0, 0, 0, 0);
 
   const quotas = [
-    { providerName: "THAILAND_POST", monthlyLimit: 1000, monthlyUsed: 420 },
-    { providerName: "AGGREGATOR", monthlyLimit: 500, monthlyUsed: 415 },
+    { providerName: "THAILAND_POST", monthlyLimit: 1000, monthlyUsed: 0 },
+    { providerName: "TRACK123", monthlyLimit: 50, monthlyUsed: 0 },
   ];
 
   for (const quota of quotas) {
@@ -136,7 +136,6 @@ async function main() {
       where: { providerName: quota.providerName },
       update: {
         monthlyLimit: quota.monthlyLimit,
-        monthlyUsed: quota.monthlyUsed,
         periodStart,
       },
       create: {
